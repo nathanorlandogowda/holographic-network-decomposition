@@ -1,0 +1,23 @@
+20 rays: all satisfy SA+MMI, each has tight-constraint rank 14 (extreme): True  count 20
+== (a) H9(1) and deletions
+H9(1): t*=0.083333333 ~ 1/12 | NOT decomposable; witness at t=1/12 exact recheck=OK
+  delete edge 05: t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'Bell14': '1/2', 'Bell24': '1/2', 'PT4(omit0)': '1/2', 'PT4(omit3)': '1/2', 'Star2(heavy4)': '1/2'}
+  delete edge 06: t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'Bell14': '1/2', 'Bell24': '1/2', 'PT4(omit0)': '1/2', 'PT4(omit3)': '1/2', 'Star2(heavy4)': '1/2'}
+  delete edge 15: t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'Bell04': '1/2', 'Bell24': '1/2', 'PT4(omit1)': '1/2', 'PT4(omit3)': '1/2', 'Star2(heavy4)': '1/2'}
+  delete edge 17: t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'Bell04': '1/2', 'Bell24': '1/2', 'PT4(omit1)': '1/2', 'PT4(omit3)': '1/2', 'Star2(heavy4)': '1/2'}
+  delete edge 26: t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'Bell04': '1/2', 'Bell14': '1/2', 'PT4(omit2)': '1/2', 'PT4(omit3)': '1/2', 'Star2(heavy4)': '1/2'}
+  delete edge 27: t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'Bell04': '1/2', 'Bell14': '1/2', 'PT4(omit2)': '1/2', 'PT4(omit3)': '1/2', 'Star2(heavy4)': '1/2'}
+  delete edge 45: t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'Bell01': '1/2', 'PT4(omit0)': '1/2', 'PT4(omit1)': '1/2', 'PT4(omit3)': '1'}
+  delete edge 46: t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'Bell02': '1/2', 'PT4(omit0)': '1/2', 'PT4(omit2)': '1/2', 'PT4(omit3)': '1'}
+  delete edge 47: t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'Bell12': '1/2', 'PT4(omit1)': '1/2', 'PT4(omit2)': '1/2', 'PT4(omit3)': '1'}
+  delete edge 85: t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'Bell01': '1/2', 'Bell04': '1/2', 'Bell14': '1/2', 'Bell24': '1/2', 'PT4(omit0)': '1/2', 'PT4(omit1)': '1/2', 'PT4(omit3)': '1/2'}
+  delete edge 86: t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'Bell02': '1/2', 'Bell04': '1/2', 'Bell14': '1/2', 'Bell24': '1/2', 'PT4(omit0)': '1/2', 'PT4(omit2)': '1/2', 'PT4(omit3)': '1/2'}
+  delete edge 87: t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'Bell04': '1/2', 'Bell12': '1/2', 'Bell14': '1/2', 'Bell24': '1/2', 'PT4(omit1)': '1/2', 'PT4(omit2)': '1/2', 'PT4(omit3)': '1/2'}
+  delete edge 38: t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'Bell04': '1/2', 'Bell14': '1/2', 'Bell24': '1/2', 'PT4(omit3)': '3/2'}
+== (c) thresholds
+H9(d=1): t*=0.083333333 ~ 1/12 | NOT decomposable; witness at t=1/12 exact recheck=OK
+H9(d=11/10): t*=0.056910569 ~ 7/123 | NOT decomposable; witness at t=7/123 exact recheck=OK
+H9(d=13/10): t*=0.007751938 ~ 1/129 | NOT decomposable; witness at t=1/129 exact recheck=OK
+H9(d=4/3): t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'PT4(omit3)': '1', 'Star2(heavy4)': '1'}
+H9(d=3/2): t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'PT4(omit3)': '1', 'Star2(heavy4)': '1'}
+H9(d=2): t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'PT4(omit3)': '1', 'Star2(heavy4)': '1'}

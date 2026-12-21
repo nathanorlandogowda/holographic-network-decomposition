@@ -1,0 +1,14 @@
+G9 entropies (mask->S): {1: '3', 2: '3', 3: '6', 4: '3', 5: '6', 6: '6', 7: '3'}
+S(i)= ['3', '3', '3', '3']  S(ij) all six= ['6', '6', '6', '6', '6', '6']
+I3= -6  w_r= 3  all pairwise MI zero: True
+distinct edge-disjoint 4-spider edge-sets: 112
+spider-packing LP optimum (float): 2.0000000000000004
+exact dual cert (y=1/2 on 4 hub edges, sum= 2 ) covers all spiders: True
+witness spiders: 12  total weight 2  max edge load 1  hub loads ['1', '1', '1', '1']  cube loads set ['2/3']
+walk-packing LP optimum (float): 2.666666666666667  8/3= 2.6666666666666665  lambda: [ 0.5     0.6667  0.5     1.     -0.    ]
+min total walk length from each center: {4: 6, 5: 6, 6: 6, 7: 6, 8: 8} -> dual y=1/6 on all 16 edges gives bound 16/6 = 8/3
+ center 4 flow to opposite terminal 3 = 2/3 (need 2/3)
+ center 5 flow to opposite terminal 2 = 2/3 (need 2/3)
+ center 6 flow to opposite terminal 1 = 2/3 (need 2/3)
+ center 7 flow to opposite terminal 0 = 2/3 (need 2/3)
+walk witness: total weight 8/3 max load 1 min load 1 all loads==1: True

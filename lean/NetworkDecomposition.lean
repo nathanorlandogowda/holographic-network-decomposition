@@ -1,11 +1,11 @@
 /-
   NetworkDecomposition.lean
   Pure core Lean 4.36.0 companion verification for:
-  "Network Decomposition into Extremal Rays of the Holographic Entropy Cone Holds If and Only If n <= 4"
+  "Decomposing networks into extremal rays of the holographic entropy cone" (SIAM-format manuscript, v1.1)
 
   Zero external libraries, zero `sorry`, zero custom axioms (standard axioms only).
 
-  Summary of formally verified theorems (26 theorems total):
+  Summary of formally verified theorems (46 theorem and lemma declarations):
   Part A — Universal Cut Inequalities (arbitrary finite weighted graphs):
     1. `mmi_three_cube_inequality`: 3-cube parity proof of Monogamy of Mutual Information (MMI).
     2. `cutCap_submodular`, `cutCap_posimodular`: Submodularity and posimodularity of cut capacities.
@@ -26,7 +26,7 @@
        that every SA+MMI summand of S(H_9) lies on the 2D face spanned by PT4(-3) and Star2(4).
    12. `sum_U_cuts_identity`, `sum_W_cuts_identity`, `H9_hub_edge_obstruction`:
        Universal proof over any linearly ordered commutative ring R that any decomposition of H_9(d)
-       forces 4 <= 3 * d (refuting Conjecture 2 for every d < 4/3, including unit capacity d = 1).
+       forces 4 <= 3 * d (so the entropy-additive form of Conjecture 2 fails for every d < 4/3, including d = 1).
    13. `H9_is_bipartite`, `H9_all_255_cuts_lower_bound`, `H9_exact_15_entropies_witnesses`:
        Exhaustive 255-cut verification of all 15 subsystem entropies and bipartiteness of H_9(1).
    14. `H9_sharp_decomposition_at_4_3`:

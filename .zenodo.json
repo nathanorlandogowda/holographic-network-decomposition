@@ -1,8 +1,8 @@
 {
-  "title": "Network Decomposition into Extremal Rays of the Holographic Entropy Cone Holds If and Only If n <= 4",
+  "title": "Decomposing networks into extremal rays of the holographic entropy cone: the four-terminal conjecture holds, and the entropy-additive form fails for five or more terminals",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "Preprint, not peer reviewed. Unified self-contained manuscript, pure core Lean 4.36.0 companion verification (27 theorems, zero sorry, standard axioms only), and 8-suite Python verification settling both network decomposition conjectures (Conjecture 1 / discconjn4 and Conjecture 2 / nconedeconj) of Cui, Hayden, He, Headrick, Stoica, and Walter (Commun. Math. Phys. 376, 2020): Conjecture 2 holds for all finite undirected edge-weighted networks with n boundary vertices if and only if n <= 4. For n = 4, we prove existence via the Papernov-Seymour four-terminus flow theorem applied to an asymmetric locking demand vector, establish a compact 26|E|-variable polynomial-time LP, and exhibit a 9-vertex, 16-edge bipartite network G_9 where fractional 4-spider packings attain at most 2 < 3 (edge-disjoint) and 8/3 < 3 (center-routed 4-walks). For n >= 5, we exhibit a 9-vertex, 13-edge edge-minimal planar bipartite network H_9(d) with a sharp decomposition threshold at d = 4/3 (exact blowup t* = 1/12 at d = 1), invariant under edge subdivisions, and lift it via pendant boundary bridge edges to connected planar bipartite unit-capacity counterexamples H_{n+4} for every n >= 5. Lean 4 scope: formalizes all universal cut inequalities, asymmetric K_4 identities, complete G_9 spider-packing analysis, universal ring-level two-ray face uniqueness and 4 <= 3d hub-edge obstruction on H_9(d), exhaustive 255-cut checks for H_9(1) and d = 4/3, and the universal pendant-bridge cut-splitting identity; Papernov-Seymour, conformal flow-to-path decomposition, polytope compactness, and the cone face isomorphism C_5 -> C_n are proved in prose in the manuscript. Merges and supersedes as a unified manuscript the earlier companion priority preprints 10.5281/zenodo.25471977 and 10.5281/zenodo.25473245. AI tools were used to assist with the computations, verification code, and drafting. The author takes full responsibility for the content.",
+  "description": "Preprint, not peer reviewed. Version 1.1 replaces the v1.0 manuscript with a revised, SIAM-format manuscript after three rounds of internal review, and corrects an overclaim in v1.0. Results on the network decomposition conjectures of Cui, Hayden, He, Headrick, Stoica and Walter (Commun. Math. Phys. 376, 2020): (1) Conjecture 1 (four terminals) holds: every network with four terminals decomposes, entropy-additively, into six Bell-pair subnetworks and one four-partite perfect-tensor subnetwork; proof via the Papernov-Seymour four-terminus theorem, applied to an asymmetric demand vector, and a peeling argument; the decomposition is computable by a linear program. (2) Conjecture 2 read entropy-additively (the cut functions of the pieces add up to that of the network) fails for every n >= 5: a 9-vertex network H_9 with 13 unit-capacity edges has no such decomposition, sharply (capacity threshold 4/3 on three edges), also after subdividing edges and in the normal form of Cui et al.; a pendant lift gives counterexamples for all n >= 5. Hence the entropy-additive form holds if and only if n <= 4. (3) Read literally (only the capacities add up), Conjecture 2 is weaker: H_9 does decompose in that sense, and the literal reading remains open for n >= 5. Version 1.0 stated an unconditional 'if and only if n <= 4' for Conjecture 2; that is correct only for the entropy-additive reading. Contents: manuscript (LaTeX source, SIAM class, PDF); Lean 4.36.0 file (core Lean, no sorry, standard axioms; covers the cut lemmas, the arithmetic identities of the four-terminal proof, the face and capacity lemmas for H_9 over any ordered commutative ring, the exhaustive cut checks of H_9 and the pendant lemma; Papernov-Seymour and the flow arguments are proved in the manuscript, not in Lean); the original verification script; exact-arithmetic certificate scripts that check every path certificate printed in the manuscript; an independently written verifier with its outputs. AI use: Gemini Neon (Google) and Claude Opus 5.5 / Sonnet 5.5 (Anthropic) assisted with the search, proofs, drafting, verification code and internal review; the author directed the work, reviewed it and takes full responsibility for the content.",
   "creators": [
     {
       "name": "Gowda, Nathan Orlando",
@@ -15,10 +15,9 @@
     "holographic entropy cone",
     "multicommodity flows",
     "network decomposition",
+    "min-cut functions",
+    "four-terminus theorem",
     "bit threads",
-    "four-terminus flows",
-    "spider packing",
-    "planar bipartite graphs",
     "Lean 4"
   ],
   "related_identifiers": [
@@ -28,14 +27,15 @@
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.25471977",
+      "identifier": "10.5281/zenodo.25471976",
       "relation": "isDerivedFrom",
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.25473245",
+      "identifier": "10.5281/zenodo.25473244",
       "relation": "isDerivedFrom",
       "scheme": "doi"
     }
-  ]
+  ],
+  "version": "v1.1"
 }

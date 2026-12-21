@@ -1,0 +1,29 @@
+d=1: entropy vector matches (2,2,2,1,3) additive on all 15 bipartitions: True
+d=4/3: entropy vector matches (2,2,2,1,3) additive on all 15 bipartitions: True
+d=2: entropy vector matches (2,2,2,1,3) additive on all 15 bipartitions: True
+d=13/10: entropy vector matches (2,2,2,1,3) additive on all 15 bipartitions: True
+d=1 table (T mask->S): {1: '2', 2: '2', 3: '4', 4: '2', 5: '4', 6: '4', 7: '4', 8: '1', 9: '3', 10: '3', 11: '5', 12: '3', 13: '5', 14: '5', 15: '3'}
+U1 [0, 1, 5] delta = ['06', '17', '45', '58']
+U2 [0, 2, 6] delta = ['05', '27', '46', '68']
+U3 [1, 2, 7] delta = ['15', '26', '47', '78']
+W0 [0, 4, 5, 6] delta = ['15', '26', '47', '58', '68']
+W1 [1, 4, 5, 7] delta = ['05', '27', '46', '58', '78']
+W2 [2, 4, 6, 7] delta = ['06', '17', '45', '68', '78']
+d=4/3: c1+c2==c_d: True
+  c1 -> r1 S==target on all 15 bipartitions: True >=: True
+  c2 -> r2 S==target on all 15 bipartitions: True >=: True
+d=3/2: c1+c2==c_d: True
+  c1 -> r1 S==target on all 15 bipartitions: True >=: True
+  c2 -> r2 S==target on all 15 bipartitions: True >=: True
+d=2: c1+c2==c_d: True
+  c1 -> r1 S==target on all 15 bipartitions: True >=: True
+  c2 -> r2 S==target on all 15 bipartitions: True >=: True
+d=5: c1+c2==c_d: True
+  c1 -> r1 S==target on all 15 bipartitions: True >=: True
+  c2 -> r2 S==target on all 15 bipartitions: True >=: True
+d=1.3 same recipe:
+  c1 S==target on all 15 bipartitions: True >=: True
+  c2 S==target on all 15 bipartitions: False >=: False
+t*=1/12 witness: max_e (c1+c2)/c = 13/12
+  c1 >= r1? S==target on all 15 bipartitions: False >=: True
+  c2 -> r2 S==target on all 15 bipartitions: True >=: True

@@ -1,0 +1,9 @@
+pendant-normalised H9(1), pendant cap=deg(t): |V|=14 |E|=18; entropy vector unchanged: True
+   decomposition LP: t*=0.083333333 ~ 1/12 | NOT decomposable; witness at t=1/12 exact recheck=OK
+pendant-normalised H9(1), pendant cap=10: |V|=14 |E|=18; entropy vector unchanged: True
+   decomposition LP: t*=0.083333333 ~ 1/12 | NOT decomposable; witness at t=1/12 exact recheck=OK
+pendant-normalised H9(1), pendant cap=3: |V|=14 |E|=18; entropy vector unchanged: True
+   decomposition LP: t*=0.083333333 ~ 1/12 | NOT decomposable; witness at t=1/12 exact recheck=OK
+pendant-normalised H9(1), pendant cap=100: |V|=14 |E|=18; entropy vector unchanged: True
+   decomposition LP: t*=0.083333333 ~ 1/12 | NOT decomposable; witness at t=1/12 exact recheck=OK
+pendant-normalised H9(4/3): t*=0.000000000 ~ 0 | decomposable; exact rational recheck=OK; rays={'PT4(omit3)': '1', 'Star2(heavy4)': '1'}

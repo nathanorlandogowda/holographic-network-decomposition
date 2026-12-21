@@ -1,0 +1,8 @@
+G9^(5): |V|=9 |E|= 16
+G9^(5) (terminals 0,1,2,3,4): t*=0.055555556 ~ 1/18 | NOT decomposable; witness at t=1/18 exact recheck=OK
+  paper claims 1/18 = 0.05555555555555555
+G10: |V|= 10 |E|= 17 terms [0, 1, 2, 3, 9]
+  entropies S(i): ['3', '3', '3', '3']
+G10: t*=0.025641026 ~ 1/39 | NOT decomposable; witness at t=1/39 exact recheck=OK
+  paper claims 1/39 = 0.02564102564102564
+G9^(5) minus {04,14,24} with terminals reordered (0,1,2,4,3): t*=0.083333333 ~ 1/12 | NOT decomposable; witness at t=1/12 exact recheck=OK

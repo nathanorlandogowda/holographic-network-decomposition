@@ -1,51 +1,62 @@
-# Network Decomposition into Extremal Rays of the Holographic Entropy Cone Holds If and Only If n <= 4
+# Decomposing networks into extremal rays of the holographic entropy cone
 
-This repository contains the self-contained unified manuscript, pure core Lean 4.36.0 formalization, and independent Python verification suite settling both network decomposition conjectures (Conjecture 1 / `discconjn4` and Conjecture 2 / `nconedeconj`) of Cui, Hayden, He, Headrick, Stoica, and Walter (*Commun. Math. Phys.* 376, 2020, [doi:10.1007/s00220-019-03510-8](https://doi.org/10.1007/s00220-019-03510-8), `arXiv:1808.05234`).
+Manuscript, Lean 4 file and verification code for results on the two network decomposition conjectures of
+Cui, Hayden, He, Headrick, Stoica and Walter, *Bit threads and holographic monogamy*, Commun. Math. Phys. 376
+(2020), [doi:10.1007/s00220-019-03510-8](https://doi.org/10.1007/s00220-019-03510-8), arXiv:1808.05234.
 
-**Main Classification (Theorem 1):** Conjecture 2 holds for all finite undirected edge-weighted networks with $n \ge 2$ boundary vertices **if and only if $n \le 4$**.
+> *Preprint, not peer reviewed.* Version 1.1 replaces the v1.0 manuscript with a revised manuscript (SIAM format)
+> and corrects an overclaim in v1.0; see "Changes in v1.1" below.
 
-> *Preprint, not peer reviewed.* This unified manuscript merges and makes self-contained two earlier companion priority preprints archived on Zenodo: `10.5281/zenodo.25471977` ($n = 4$ proof and $G_9$ spider-packing obstruction) and `10.5281/zenodo.25473245` ($n \ge 5$ planar bipartite counterexamples $H_9(d)$ and $H_{n+4}$).
+## Results
 
-## Verification Status
+Convention: as in Cui et al., *n* is the number of terminals, so the cone C_5 has 20 extremal rays
+(10 Bell pairs, 5 four-partite perfect tensors, 5 weighted stars).
 
-| Claim | Status | Scope / Companion Evidence |
-| --- | --- | --- |
-| Universal cut submodularity, posimodularity, minimal-cut disjointness, and MMI (Lemma 1) | `PROVEN BY HAND` / `CHECKED IN LEAN 4` | Proved universally for all finite undirected nonnegative-weighted graphs in Section 2 and `lean/NetworkDecomposition.lean`. |
-| Conjecture 1 at $n = 4$: existence, acyclic pairwise flows, boundary subsets (Theorem 2(1), Corollary 1) | `PROVEN BY HAND` / `CHECKED BY COMPUTER` / `CHECKED IN LEAN 4` | Full proof in Section 3 (Papernov–Seymour + conformal path filtering + compactness). Lean formalizes the asymmetric $K_4$ cut identities, peeling invariance, path-filtering bound, and sandwich equality; Python verifies 98 constructive peeling instances (797 steps). |
-| Compact $26|E|$-variable polynomial-time LP & rationality at $n = 4$ (Theorem 2(2)) | `PROVEN BY HAND` / `CHECKED BY COMPUTER` | Proved in Section 3; Python verifies all 133 connected Graph Atlas graphs ($n \in \{5, 6\}$), 8 famous graphs, and 20 boundary-subset contractions. |
-| $G_9$ $4$-spider packing obstructions: $2 < 3$ (edge-disjoint) and $8/3 < 3$ (center-routed) (Theorem 3) | `PROVEN BY HAND` / `CHECKED IN LEAN 4` / `CHECKED BY COMPUTER` | Proved in Section 4; fully verified in Lean 4 (all 256 cuts, bipartiteness, universal walk lower bound $\ge 6$, explicit optimal packings) and exact rational Python. |
-| $H_9(d)$ counterexample ($d \in [1, 4/3)$), $t^*(H_9(1)) = 1/12$, sharp threshold $d = 4/3$, edge-minimality & subdivision invariance (Theorem 4) | `PROVEN BY HAND` / `CHECKED IN LEAN 4` / `CHECKED BY COMPUTER` | Proved in Section 5; Lean proves two-ray face uniqueness, $U/W$-cut identities, and $4 \le 3d$ universally over any linearly ordered commutative ring (including $\mathbb{R}, \mathbb{Q}$), plus exhaustive 255-cut checks of $H_9(1)$ and $d = 4/3$; Python verifies all 13 deletions, subdivision invariance, and $G_9^{(5)}, G_{10}$. |
-| Connected planar bipartite counterexamples $H_{n+4}$ for all $n \ge 5$ (Theorem 5, Theorem 1) | `PROVEN BY HAND` / `CHECKED IN LEAN 4` / `CHECKED BY COMPUTER` | Proved in Section 6; Lean formalizes the universal pendant-bridge cut-splitting identity (`pendant_bridge_cut_split`); Python verifies $H_{n+4}$ and independent-boundary subdivisions for $n \in \{6, 7\}$. |
-| Half-integrality of $n = 4$ decompositions for integer capacities | `CONJECTURED` / `CHECKED BY COMPUTER` | Open problem (Section 7); holds on 151/151 strictly mixed integer networks in MILP census. |
-| Minimum vertex count ($8$ vs. $9$) of an $n = 5$ counterexample | `CONJECTURED` / `CHECKED BY COMPUTER` | Open problem (Section 7); all 965 connected Graph Atlas graphs on $6$ and $7$ vertices decompose with $t^* = 0$. |
+| Claim | Status |
+|---|---|
+| Conjecture 1 (n = 4): every four-terminal network decomposes entropy-additively into six Bell-pair subnetworks and one perfect-tensor subnetwork; the decomposition is computable by a linear program | PROVEN (by hand, Section 3); arithmetic steps checked in Lean |
+| Conjecture 2, entropy-additive reading, fails for every n >= 5 (network H_9: 9 vertices, 13 unit edges; sharp capacity threshold 4/3; also after subdivision and in the normal form of Cui et al.) | PROVEN (by hand, Sections 4-5); face and capacity lemmas checked in Lean over any ordered commutative ring; cut values checked exhaustively |
+| Hence the entropy-additive form holds if and only if n <= 4 | PROVEN |
+| Conjecture 2, literal reading (only capacities add up), for n >= 5 | OPEN. H_9 *does* decompose in this sense |
+| Smallest enlargement of H_9's capacities that allows a decomposition is 1/12; all 13 single-edge deletions decompose | COMPUTED (exact rational checks); the bound t >= 1/12 is proved |
 
-### Explicit Lean 4 Scope
-`lean/NetworkDecomposition.lean` compiles cleanly under pure core **Lean 4.36.0** with zero external dependencies, zero `sorry`, and standard axioms only (27 verified theorems). It formalizes all universal cut inequalities, algebraic $K_4$ locking/peeling identities, the complete $G_9$ spider-packing analysis, the universal ring-level two-ray face uniqueness and $4 \le 3d$ hub-edge obstruction on $H_9(d)$, all 255-cut checks on $H_9(1)$ and $H_9(4/3)$, and the universal pendant-bridge cut-splitting identity. It does **not** formalize the Papernov–Seymour four-terminus multicommodity flow theorem, conformal flow-to-path decomposition, polytope compactness, or the cone face isomorphism $\mathcal{C}_5 \hookrightarrow \mathcal{C}_n$, each of which is proved in full in the manuscript.
+## Changes in v1.1
 
-## Repository Structure
+- v1.0 claimed that Conjecture 2 "holds if and only if n <= 4" without qualification. Cui et al.'s definition of
+  a decomposition only requires the capacities to add up. Under that literal reading H_9 decomposes (for example
+  into four Bell-pair subnetworks), so the counterexample refutes only the entropy-additive reading. v1.1 states
+  both readings and claims only what is proved.
+- New: capacity obstruction for decompositions with capacities summing to at most c, robustness under the normal
+  form of Cui et al., path certificates for every bipartition at the threshold, a figure of the threshold split.
+- Honest Lean scope: the flow-theoretic parts of the n = 4 proof (Papernov-Seymour, flow decomposition,
+  compactness) are proved in the manuscript only.
 
-- `paper/holographic_network_decomposition.tex` and `paper/holographic_network_decomposition.pdf` — Self-contained manuscript with crossing-free TikZ figures of $G_9$ and $H_9(d)$.
-- `lean/NetworkDecomposition.lean` — Combined pure Lean 4.36.0 companion verification (27 theorems).
-- `code/verify_network_decomposition.py` — Independent 8-suite exact-rational and LP/MILP verification script.
-- `.zenodo.json` — Zenodo archive metadata linking back to the original Cui et al. (2020) paper and both earlier companion priority preprints.
+## Repository structure
 
-## Reproducing the Verification
+- `paper/holographic_network_decomposition.tex`, `.pdf`, `siamart1116.cls`: the manuscript.
+- `lean/NetworkDecomposition.lean`: core Lean 4.36.0, no external libraries, no `sorry`, standard axioms.
+- `code/verify_network_decomposition.py`: the original verification suite (v1.0).
+- `code/certificates/`: exact-rational checks of the decompositions and of every path certificate printed in the
+  manuscript (`check_tex_certs.py` parses the LaTeX source).
+- `code/independent_verifier/`: a separately written verifier (exact rationals; HiGHS LPs whose solutions are
+  rechecked exactly) with its outputs and report.
+
+## Reproducing
 
 ```powershell
-# 1. Verify all 27 Lean 4 theorems (Lean 4.36.0, zero external packages)
-lean lean/NetworkDecomposition.lean
-
-# 2. Run all 8 independent Python verification suites
-python code/verify_network_decomposition.py
-
-# 3. Compile the manuscript PDF
-tectonic paper/holographic_network_decomposition.tex
+cd lean; lean NetworkDecomposition.lean; cd ..
+cd code/certificates; python -I certs.py; python -I check_tex_certs.py ../../paper/holographic_network_decomposition.tex; cd ../..
+cd code/independent_verifier; python -I v12.py; python -I v2.py; python -I v3.py; python -I v3b.py; python -I v4.py; python -I v5.py
 ```
 
-## AI Disclosure
+The verifier needs `scipy` (HiGHS). No proof in the manuscript depends on a linear program.
 
-AI tools were used to assist with the computations, verification code, and drafting. The author takes full responsibility for the content.
+## AI use
+
+Gemini Neon (Google) and Claude Opus 5.5 / Sonnet 5.5 (Anthropic) assisted with the search, the proofs, drafting,
+the verification code and internal review. The author directed the work, reviewed it and takes full
+responsibility for the content.
 
 ## License
 
-MIT License (see `LICENSE`).
+MIT.

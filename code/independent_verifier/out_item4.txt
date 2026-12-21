@@ -1,0 +1,10 @@
+n=6: H_10 |V|=10 |E|=14; S(T)=S_H9(T cap [5]) + #Bell(3,A_k) cut for all 31 bipartitions: True
+  restricted rays (20 embedded + Bell(3,A_k) k>=5): 21
+   t* = 0.08333333333333337 ~ 1/12 (0.0s)
+  generous family: all star networks with weights in 0..2: 629 distinct ray-vectors (includes all Bells, PT4s, Star2s, PT6...)
+   t* = 0.08333333333333326 ~ 1/12 (0.4s)
+n=7: H_11 |V|=11 |E|=15; S(T)=S_H9(T cap [5]) + #Bell(3,A_k) cut for all 63 bipartitions: True
+  restricted rays (20 embedded + Bell(3,A_k) k>=5): 22
+   t* = 0.08333333333333337 ~ 1/12 (0.1s)
+  generous family: all star networks with weights in 0..2: 2010 distinct ray-vectors (includes all Bells, PT4s, Star2s, PT6...)
+   t* = 0.08333333333333331 ~ 1/12 (2.4s)
