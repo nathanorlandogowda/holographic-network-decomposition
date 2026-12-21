@@ -9,8 +9,6 @@
 \newsiamthm{conjecture}{Conjecture}
 
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\Q}{\mathbb{Q}}
-\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\cC}{\mathcal{C}}
 \newcommand{\cM}{\mathcal{M}}
 
@@ -493,7 +491,7 @@ sums of their capacities. Superadditivity gives $S_{c_1}\ge\rho$ and $S_{c_2}\ge
 so Lemma~\ref{lem:obstruction} gives $d\ge4/3$.
 
 \emph{Decomposition for $d\ge4/3$.} Let $c_1$ be $\frac12$ on $A$, $\frac13$ on $B$, $\frac23$ on $D$, $0$ on $P$,
-and $c_2=c_d-c_1$, i.e.\ $\frac12$ on $A$, $\frac23$ on $B$, $d-\frac23$ on $D$, $1$ on $P$. At $d=4/3$,
+and $c_2=c_d-c_1$, i.e.\ $\frac12$ on $A$, $\frac23$ on $B$, $d-\frac23$ on $D$, $1$ on $P$ (Figure~\ref{fig:split}). At $d=4/3$,
 $S_{c_1}=\rho$ and $S_{c_2}=\sigma$: the upper bounds come from the cut consisting of the edges at the terminals of
 the side with fewer terminals (for instance $\delta(\{3,4\})$ for $\{3,4\}|\{0,1,2\}$), and the lower bounds from
 the path packings in Table~\ref{tab:cert}, which by symmetry cover all fifteen bipartitions. For $d>4/3$ raise
@@ -670,13 +668,6 @@ point; every decomposition they return is rechecked exactly). No proof in the pa
 preprints of the author, on the case $n=4$ and on the cases $n\ge5$, with concept DOIs
 \texttt{10.5281/zenodo.25471976} and \texttt{10.5281/zenodo.25473244}.
 
-\emph{Disclosure of AI use.} Generative AI systems were used in December 2026: Gemini Neon (Google) and Claude
-Opus~5.5 and Sonnet~5.5 (Anthropic). They searched for the counterexample, developed and drafted the proofs and the
-text, wrote the Lean and Python verification code, and acted as internal reviewers of the manuscript. The author
-directed this work, reviewed the manuscript, and takes full responsibility for its content; AI systems are not
-authors. The results do not rest on trust in these tools: every proof is written out in full above, and the finite
-statements are checked by the Lean kernel and by exact rational arithmetic in public code.
-
 \appendix
 \section{Path certificates for \texorpdfstring{$d=4/3$}{d=4/3}}\label{app:cert}
 Table~\ref{tab:cert} lists, for $6c_1$ and $6c_2$ (integer capacities $3,2,4,0$ and $3,4,4,6$ on $A,B,D,P$), a packing
@@ -737,6 +728,14 @@ $v$--$8$--$u$--$t_v$ to the terminal $t_v$ missed by $v$, taken with weight $1/6
 $1$ on each edge of $E_8$ and load $2/3$ on each cube edge.
 \end{proof}
 
+
+\section*{Acknowledgments}
+\emph{Use of AI tools.} The author directed this work, reviewed the manuscript, and takes full responsibility
+for its content. Generative AI systems were used in December 2026: Gemini Neon (Google) and Claude Opus~5.5 and
+Sonnet~5.5 (Anthropic). They searched for the counterexample, developed and drafted the proofs and the text, wrote
+the Lean and Python verification code, and acted as internal reviewers of the manuscript. The results do not rest on
+trust in these tools: every proof is written out in full above, and the finite statements are checked by the Lean
+kernel and by exact rational arithmetic in public code. AI systems are not authors.
 
 \begin{thebibliography}{99}
 
