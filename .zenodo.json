@@ -1,0 +1,41 @@
+{
+  "title": "Network Decomposition into Extremal Rays of the Holographic Entropy Cone Holds If and Only If n <= 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Preprint, not peer reviewed. Unified self-contained manuscript, pure core Lean 4.36.0 companion verification (27 theorems, zero sorry, standard axioms only), and 8-suite Python verification settling both network decomposition conjectures (Conjecture 1 / discconjn4 and Conjecture 2 / nconedeconj) of Cui, Hayden, He, Headrick, Stoica, and Walter (Commun. Math. Phys. 376, 2020): Conjecture 2 holds for all finite undirected edge-weighted networks with n boundary vertices if and only if n <= 4. For n = 4, we prove existence via the Papernov-Seymour four-terminus flow theorem applied to an asymmetric locking demand vector, establish a compact 26|E|-variable polynomial-time LP, and exhibit a 9-vertex, 16-edge bipartite network G_9 where fractional 4-spider packings attain at most 2 < 3 (edge-disjoint) and 8/3 < 3 (center-routed 4-walks). For n >= 5, we exhibit a 9-vertex, 13-edge edge-minimal planar bipartite network H_9(d) with a sharp decomposition threshold at d = 4/3 (exact blowup t* = 1/12 at d = 1), invariant under edge subdivisions, and lift it via pendant boundary bridge edges to connected planar bipartite unit-capacity counterexamples H_{n+4} for every n >= 5. Lean 4 scope: formalizes all universal cut inequalities, asymmetric K_4 identities, complete G_9 spider-packing analysis, universal ring-level two-ray face uniqueness and 4 <= 3d hub-edge obstruction on H_9(d), exhaustive 255-cut checks for H_9(1) and d = 4/3, and the universal pendant-bridge cut-splitting identity; Papernov-Seymour, conformal flow-to-path decomposition, polytope compactness, and the cone face isomorphism C_5 -> C_n are proved in prose in the manuscript. Merges and supersedes as a unified manuscript the earlier companion priority preprints 10.5281/zenodo.25471977 and 10.5281/zenodo.25473245. AI tools were used to assist with the computations, verification code, and drafting. The author takes full responsibility for the content.",
+  "creators": [
+    {
+      "name": "Gowda, Nathan Orlando",
+      "affiliation": "Universitas Padjadjaran",
+      "orcid": "0009-0008-6953-8905"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "holographic entropy cone",
+    "multicommodity flows",
+    "network decomposition",
+    "bit threads",
+    "four-terminus flows",
+    "spider packing",
+    "planar bipartite graphs",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1007/s00220-019-03510-8",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25471977",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25473245",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    }
+  ]
+}
