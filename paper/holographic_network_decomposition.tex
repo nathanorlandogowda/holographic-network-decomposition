@@ -15,7 +15,7 @@
 \headers{Network decomposition and the holographic entropy cone}{N. O. Gowda}
 
 \title{Decomposing networks into extremal rays of the holographic entropy cone:
-the four-terminal conjecture holds, and the entropy-additive form fails for five or more terminals}
+the four-terminal conjecture holds, and the additive general conjecture fails for five or more terminals}
 
 \author{Nathan Orlando Gowda\thanks{Digital Business Study Program, Faculty of Economics and Business,
 Universitas Padjadjaran, Sumedang, Indonesia (\email{nathan25002@mail.unpad.ac.id}, ORCID 0009-0008-6953-8905).}}
@@ -26,19 +26,19 @@ Universitas Padjadjaran, Sumedang, Indonesia (\email{nathan25002@mail.unpad.ac.i
 \begin{abstract}
 For an undirected network with edge capacities and $n$ terminals, the minimum-cut function on terminal
 bipartitions lies in a polyhedral cone $\cC_n$, the graph-model holographic entropy cone. Cui, Hayden, He,
-Headrick, Stoica and Walter proved that every three-terminal network splits, edge capacity by edge capacity,
-into three pairwise subnetworks whose cut functions add up to that of the network. They conjectured that every
-four-terminal network splits into six pairwise subnetworks and one four-party perfect-tensor subnetwork, and that
-in general every network splits into subnetworks realizing extremal rays of $\cC_n$. We prove the four-terminal
-conjecture, using the four-terminus multiflow theorem of Papernov and Seymour for an asymmetric demand vector,
-and show that a decomposition can be computed by a linear program. For the general conjecture, read with additive
-cut functions as in the three- and four-terminal statements, we give a planar bipartite network on $9$ vertices
-and $13$ unit-capacity edges with five terminals that has no such decomposition: its cut function lies on a
-two-dimensional face of $\cC_5$, so only two rays can occur, and their cut demands on three edges total at least $4$
-while these edges carry capacity $3$. If the three edges have capacity $d$, a decomposition exists exactly when
-$d\ge 4/3$. Pendant terminals extend the example to every $n\ge5$. Hence the additive form of the conjecture holds
-if and only if $n\le 4$. Under the literal capacity-only reading, our example does decompose, and that reading
-remains open for $n\ge5$.
+Headrick, Stoica and Walter proved that every three-terminal network splits, edge capacity by edge capacity, into
+pairwise subnetworks whose cut functions add up to that of the network. They conjectured that every four-terminal
+network splits into six pairwise subnetworks and one perfect-tensor subnetwork, and that every network splits into
+subnetworks realizing extremal rays of $\cC_n$. We prove the four-terminal conjecture, using the four-terminus
+multiflow theorem of Papernov and Seymour for an asymmetric demand vector; the decomposition is computable by a
+linear program. For the general conjecture with additive cut functions, as in the three- and four-terminal
+statements, we give a planar network on $9$ vertices with $13$ unit-capacity edges and five terminals that has no
+decomposition: its cut function lies on a two-dimensional face of $\cC_5$, so only two rays can occur, and their
+cut demands on three edges total at least $4$, while these edges carry capacity $3$. With capacity $d$ on these
+edges a decomposition exists exactly when $d\ge4/3$, and pendant terminals give examples for every $n\ge5$. So the
+additive form holds if and only if $n\le4$. Read literally, with only the capacities required to add up, the
+conjecture holds for every $n$, with Bell pairs only: every network with a nonzero cut function splits into at most
+$\binom n2$ Bell-pair subnetworks.
 \end{abstract}
 
 \begin{keywords}
@@ -131,7 +131,8 @@ Conjecture~\ref{conj:all} does not say ``entropy-additive''. We distinguish:
 \end{description}
 Reading (A) is the one in force in the three-terminal theorem and in Conjecture~\ref{conj:n4}, and it is what
 makes the decomposition a refinement of $S_\Sigma$ into rays, in line with the state-level decomposition conjecture
-of \cite[Sec.~4]{Cui2020}. Reading (L) is much weaker: the counterexample $H_9(1)$ of Theorem~\ref{thm:H9} (defined in
+of \cite[Sec.~4]{Cui2020}. Reading (L) is much weaker; in fact it always holds, with Bell pairs only (Theorem~\ref{thm:lit}). For
+instance, the counterexample $H_9(1)$ of Theorem~\ref{thm:H9} (defined in
 Section~\ref{sec:results} and drawn in Figure~\ref{fig:H9})
 decomposes in the sense of (L), for instance into the four Bell-pair subnetworks carried by the paths
 $0\text{--}5\text{--}1$, $0\text{--}6\text{--}2$, $1\text{--}7\text{--}2$ and the edge set
@@ -179,10 +180,23 @@ $n-5$ new terminals to terminal $3$ by single edges has no entropy-additive deco
 realizing extremal rays of $\cC_n$.
 \end{theorem}
 
+\begin{theorem}[The literal reading]\label{thm:lit}
+Let $\Sigma$ be a network with $n\ge2$ terminals and $S_\Sigma\ne0$. Then $\Sigma$ decomposes, in the sense of
+\cite[Def.~6]{Cui2020} (capacities add up), into at most $\binom n2$ subnetworks, each of which realizes a Bell-pair ray of $\cC_n$.
+\end{theorem}
+
+If $S_\Sigma=0$, every subnetwork of $\Sigma$ has zero cut function, by monotonicity, so no subnetwork realizes an
+extremal ray; this degenerate case is excluded in both readings.
+
 \begin{corollary}\label{cor:iff}
-Conjecture~\ref{conj:all} in reading (A) holds for all networks with $n$ terminals if and only if $n\le4$.
-In reading (L) it holds for $n\le 4$.
+For networks with $S_\Sigma\ne0$: Conjecture~\ref{conj:all} in reading (A) holds for all networks with $n$
+terminals if and only if $n\le4$; in reading (L) it holds for all $n\ge2$, and perfect-tensor subnetworks are never
+needed.
 \end{corollary}
+
+Theorem~\ref{thm:lit} suggests that reading (A) is the intended one: under reading (L), the case $n=4$ of
+Conjecture~\ref{conj:all} would be strictly weaker than Conjecture~\ref{conj:n4}, and the expectation of
+\cite[Sec.~6.3]{Cui2020} that five-terminal networks need perfect-tensor subnetworks would be void.
 
 The proof of Theorem~\ref{thm:H9} uses only SA, MMI and six explicit cuts; Appendix~\ref{app:cert} lists path
 certificates for the case $d=4/3$.
@@ -194,8 +208,8 @@ singleton and pair cuts of what is left over can drop below $w_r$ and $2w_r$. We
 is pushed along paths inside the minimal cut of that pair, and such paths exist because the Papernov--Seymour theorem,
 applied to an asymmetric demand vector, yields a multiflow that keeps the other six cut families tight
 (Lemma~\ref{lem:safepath}); a compactness argument then extracts the full weight of the pair.
-Appendix~\ref{sec:spider} adds a small observation on the remainder $\Sigma_r$, and Section~\ref{sec:disc}
-discusses what the counterexample means for the bit-thread picture.
+Section~\ref{sec:lit} proves Theorem~\ref{thm:lit}. Appendix~\ref{sec:spider} adds a small observation on the
+remainder $\Sigma_r$, and Section~\ref{sec:disc} discusses what the counterexample means for the bit-thread picture.
 
 \subsection{Related work}
 Simultaneous saturation of several cut constraints by one multiflow is the \emph{locking} problem. The locking
@@ -205,7 +219,7 @@ Lemma~\ref{lem:safepath} uses a single fractional multiflow, with asymmetrically
 of the seven four-terminal cut families. The feasibility result behind it is the four-terminus theorem of Papernov and
 Seymour \cite{Papernov1976,Seymour1980}. Papernov showed more generally that the cut condition is sufficient for every
 supply network exactly when the demand graph is $K_4$, $C_5$ or the union of two stars \cite{Papernov1976} (see
-\cite[Part~VII]{Schrijver2003}); in particular it is not sufficient for arbitrary demands between five terminals.
+\cite[Cor.~72.2a]{Schrijver2003}); in particular it is not sufficient for arbitrary demands between five terminals.
 Our obstruction at $n=5$ is of a different, capacity-counting nature, and we do not know whether the two phenomena
 are related. Graph realizations of the extremal rays of holographic
 entropy cones are studied in \cite{Avis2023,HernandezCuenca2019}; we use only realizations of the three ray types
@@ -257,7 +271,7 @@ A \emph{multiflow} for terminals $0,1,2,3$ and demands $d_{ij}\ge0$ consists of 
 $d_{ij}$ from $i$ to $j$ and conserved at all other vertices, with $\sum_{i<j}|v_{ij}(e)|\le c(e)$ for all $e$.
 The \emph{cut condition} requires $\sum\{d_{ij}: |\{i,j\}\cap U|=1\}\le c(\delta(U))$ for all $U\subseteq V$.
 
-\begin{theorem}[Papernov \cite{Papernov1976}, Seymour \cite{Seymour1980}; see \cite{Schrijver2003}, Part~VII]\label{thm:PS}
+\begin{theorem}[{Papernov \cite{Papernov1976}, Seymour \cite{Seymour1980}; see \cite[Thm.~72.2]{Schrijver2003}}]\label{thm:PS}
 In a network with four terminals and real capacities, a (fractional) multiflow with given demands $d_{ij}\ge0$ exists
 if and only if the cut condition holds.
 \end{theorem}
@@ -631,6 +645,78 @@ $S_{H_{n+4}}$, so all cut functions are unchanged and the argument above applies
 \end{remark}
 
 %======================================================================
+\section{The literal reading: proof of Theorem~\ref{thm:lit}}\label{sec:lit}
+Edges of capacity $0$ play no role, and loops lie in no cut and can be put into any piece; so let $G$ be the
+loopless graph of edges $e$ with $c_e>0$ (parallel edges are allowed). A path is
+\emph{terminal-free} if all its interior vertices are bulk, and an edge is \emph{useful} if it lies on a
+terminal-free simple path between two distinct terminals.
+
+\begin{lemma}\label{lem:bellpiece}
+Let $\Pi$ be a network on $(V,E)$ whose edges of positive capacity all lie on terminal-free paths between $A_i$
+and $A_j$ and include all edges of at least one such path. Then $S_\Pi=\lambda\,\mathrm{Bell}(A_i,A_j)$, where
+$\lambda>0$ is the minimum capacity of a cut separating $A_i$ from $A_j$ in $\Pi$.
+\end{lemma}
+
+\begin{proof}
+No other terminal is incident to an edge of positive capacity. If $T$ does not separate $A_i$ from $A_j$, put all bulk vertices
+on the side containing $A_i$ and $A_j$; only edges at the other terminals, which have capacity $0$, are cut. If $T$ separates them, a cut of $T$ separates $A_i$ from $A_j$, and conversely a minimum
+$A_i$--$A_j$ cut becomes a cut of $T$ after moving the isolated terminals to their sides at no cost. The path of
+positive capacities gives $\lambda>0$.
+\end{proof}
+
+A \emph{pocket} is a nonempty set $D$ of bulk vertices that is connected in $G$ and has at most one neighbour
+outside $D$, its \emph{attachment}. No edge with an endpoint in a pocket $D$ is useful: a simple path that enters
+$D$ and ends at a terminal outside $D$ must enter and leave $D$ through the attachment.
+
+\begin{lemma}\label{lem:pocket}
+Every edge of $G$ that is not useful has an endpoint in a pocket. The maximal pockets are pairwise disjoint, no
+edge joins two of them, and no maximal pocket contains the attachment of another. Hence every edge that is not
+useful has both endpoints in $D\cup\{z\}$ for exactly one maximal pocket $D$ with attachment $z$ (or in $D$ if $D$
+has no attachment).
+\end{lemma}
+
+\begin{proof}
+Let $e=uv$ be an edge that is not useful, and subdivide it by a new vertex $s$. Two paths from $s$ to terminals
+that meet only in $s$ may be cut at their first terminals and then combine into a terminal-free simple path
+through $e$ between distinct terminals. So there are no two such paths, and by the fan form of Menger's theorem \cite[Sec.~3.3]{Diestel2017}
+some set $X$ of at most one vertex, $s\notin X$, meets every path from $s$ to a terminal. The vertices other than
+$s$ in the component of $G_s-X$ containing $s$ form a set $D$ of bulk vertices containing $u$ or $v$; $D$ is
+connected (through $s$, and in $G$ through $e$ when $u,v\in D$; if one endpoint is the vertex of $X$, the other
+alone lies in $D$ together with its component), and its only possible outside neighbour is the vertex of $X$. So
+$D$ is a pocket containing an endpoint of $e$.
+
+Let $D,D'$ be pockets with attachments $z,z'$ (if any). If $D\cap D'\ne\emptyset$ or $z'\in D$ or $z\in D'$, then
+$D\cup D'$ is a pocket: it is connected, and its outside neighbours lie in $\{z,z'\}\setminus(D\cup D')$, which has at
+most one element, for if $z\notin D'$ and $z'\notin D$ and $D\cap D'\ne\emptyset$, then $D'$ is connected, meets $D$
+and avoids $z$, so $D'\subseteq D$. Hence two distinct maximal pockets are disjoint and neither contains the
+attachment of the other. An edge joining $D$ to $D'$ would make a vertex of $D'$ the attachment of $D$. The last
+statement follows, since an edge with an endpoint in $D$ has its other endpoint in $D\cup\{z\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lit}]
+Since $S_\Sigma\ne0$, some path of positive capacities joins two distinct terminals; its segment between two
+consecutive terminals on it is terminal-free, so useful edges exist. For each useful edge $e$ fix a terminal-free
+simple path $Q_e$ through $e$ between distinct terminals. For a useful edge $f$ let $N_f$ be the number of useful
+edges $e\ne f$ with $f\in Q_e$, and choose $0<\varepsilon<\min_f c_f/(N_f+1)$. Let $\Pi_e$ have capacity
+$c_e-\varepsilon N_e$ on $e$, capacity $\varepsilon$ on the other edges of $Q_e$, and $0$ elsewhere; then
+$\sum_e\Pi_e$ has capacity $c_f$ on every useful edge $f$ and $0$ on the others. For each pair $\{A_i,A_j\}$ let
+$\Pi_{ij}$ be the sum of the $\Pi_e$ for which $Q_e$ joins $A_i$ and $A_j$; by Lemma~\ref{lem:bellpiece}, each
+nonzero $\Pi_{ij}$ realizes the ray $\mathrm{Bell}(A_i,A_j)$.
+
+Fix one nonzero $\Pi_{ij}$ and add to it every edge that is not useful, with its full capacity; call the result
+$\Pi'$. The networks $\Pi'$ and the nonzero $\Pi_{kl}$, $\{k,l\}\ne\{i,j\}$, form a decomposition of $\Sigma$ into at most
+$\binom n2$ subnetworks, and it remains to show $S_{\Pi'}=S_{\Pi_{ij}}$. Monotonicity gives $\ge$. Conversely, let
+$U$ be a minimum cut of $\Pi_{ij}$ for a bipartition $T$, and move every maximal pocket to the side of its
+attachment (to either side if it has none). The terminals do not move, attachments do not move by
+Lemma~\ref{lem:pocket}, $\Pi_{ij}$ has capacity $0$ on all edges incident to pockets, so its cut value is unchanged,
+and by Lemma~\ref{lem:pocket} no edge that is not useful crosses the new cut. So $S_{\Pi'}(T)\le S_{\Pi_{ij}}(T)$.
+\end{proof}
+
+The decomposition of Theorem~\ref{thm:lit} is not entropy-additive in general; for $H_9(1)$ it never is, whatever
+the paths $Q_e$ (Theorem~\ref{thm:H9}), and with suitable $Q_e$ it gives the four Bell pairs of
+Remark~\ref{rem:readings}.
+
+%======================================================================
 \section{Discussion}\label{sec:disc}
 \emph{What fails.} The cut function of $H_9(1)$ is $\rho+\sigma$, a sum of two extremal rays of $\cC_5$, and this
 decomposition of the vector is unique. So nothing goes wrong at the level of the cone; what fails is the
@@ -641,10 +727,10 @@ recorded in \cite[Sec.~6.3]{Cui2020} for $n=5$. Since graph models are not quant
 a state may be modeled by different networks, our example says nothing directly about the state decomposition
 conjecture of \cite[Sec.~4]{Cui2020}.
 
-\emph{Open problems.} (1) Is Conjecture~\ref{conj:all} true in reading (L) for $n\ge5$? (2) Which conditions on a
+\emph{Open problems.} (1) Which conditions on a
 network with $n\ge5$ terminals (for example, positive mutual information between two terminals) guarantee that a
 pairwise subnetwork of weight $\frac12I(A_i:A_j)$ can still be split off entropy-additively, as in
-Proposition~\ref{prop:extract}? (3) What is the smallest counterexample, in vertices or in edges? (4) For integer capacities,
+Proposition~\ref{prop:extract}? (2) What is the smallest counterexample, in vertices or in edges? (3) For integer capacities,
 is there always a half-integral decomposition in Theorem~\ref{thm:n4}?
 
 %======================================================================
@@ -661,7 +747,10 @@ $H_9(1)$ and of $c_1,c_2$ at $d=4/3$ by enumeration of all $2^8-1=255$ cuts $U$ 
 Lemma~\ref{lem:pendant}. Two separately written programs recompute every number in the paper in exact rational arithmetic, check the
 decompositions of Remark~\ref{rem:readings}, Remark~\ref{rem:quant} and Table~\ref{tab:cert}, and test
 decomposability of $H_9(d)$ and its variants by linear programs over the twenty rays of $\cC_5$ (solved in floating
-point; every decomposition they return is rechecked exactly). No proof in the paper depends on these linear programs.
+point; every decomposition they return is rechecked exactly). Two further, separately written scripts run the
+construction of Theorem~\ref{thm:lit} with exact cut enumeration: on $H_9(1)$ with added pockets and on $300$ random
+networks, and on $741$ random multigraphs (with parallel edges and terminal-free components) with random paths $Q_e$, where the second also checks the properties of
+maximal pockets in Lemma~\ref{lem:pocket}. No proof in the paper depends on these linear programs.
 
 \emph{Data availability.} The Lean file, both programs and their outputs are archived at Zenodo, concept
 \texttt{doi:10.5281/zenodo.25474333} (which resolves to the latest version). This paper supersedes two earlier
@@ -754,6 +843,9 @@ Energy Phys., 2015 (2015), 130, \url{https://doi.org/10.1007/JHEP09(2015)130}.
 \bibitem{Cui2020}
 S.~X. Cui, P.~Hayden, T.~He, M.~Headrick, B.~Stoica, and M.~Walter, \emph{Bit threads and holographic monogamy},
 Comm. Math. Phys., 376 (2020), pp.~609--648, \url{https://doi.org/10.1007/s00220-019-03510-8}.
+
+\bibitem{Diestel2017}
+R.~Diestel, \emph{Graph Theory}, 5th ed., Grad. Texts in Math. 173, Springer, Berlin, 2017.
 
 \bibitem{Ford1956}
 L.~R. Ford, Jr. and D.~R. Fulkerson, \emph{Maximal flow through a network}, Canad. J. Math., 8 (1956),

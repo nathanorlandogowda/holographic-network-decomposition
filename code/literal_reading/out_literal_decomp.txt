@@ -1,0 +1,8 @@
+H9(1): OK, 4 Bell pieces (pairs [(0, 1), (0, 2), (0, 3), (0, 4)]), 0 pendant edges absorbed
+H9(1)+pendants: OK, 4 Bell pieces (pairs [(0, 1), (0, 2), (0, 3), (0, 4)]), 6 pendant edges absorbed
+rand0: OK, 1 Bell pieces (pairs [(0, 1)]), 4 pendant edges absorbed
+rand60: OK, 4 Bell pieces (pairs [(0, 2), (0, 3), (1, 2), (2, 3)]), 0 pendant edges absorbed
+rand120: OK, 2 Bell pieces (pairs [(0, 2), (0, 3)]), 1 pendant edges absorbed
+rand180: OK, 1 Bell pieces (pairs [(0, 1)]), 1 pendant edges absorbed
+rand240: OK, 1 Bell pieces (pairs [(0, 1)]), 8 pendant edges absorbed
+random failures: 0

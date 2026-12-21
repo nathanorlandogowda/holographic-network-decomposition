@@ -1,0 +1,1 @@
+networks 741 bad 0 maxpieces 6
